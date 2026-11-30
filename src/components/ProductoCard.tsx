@@ -3,9 +3,11 @@ import './ProductoCard.css';
 
 interface ProductoCardProps {
     producto: Producto;
+    onVerDetalles?: (producto: Producto) => void;
+    onAgregar?: (producto: Producto) => void;
 }
 
-function ProductoCard({ producto }: ProductoCardProps) {
+function ProductoCard({ producto, onVerDetalles, onAgregar }: ProductoCardProps) {
     return (
         <article className="producto-card">
             <img className="producto-imagen" src={producto.imagenUrl} alt={producto.nombre} />
@@ -21,8 +23,8 @@ function ProductoCard({ producto }: ProductoCardProps) {
             </div>
 
             <div className="producto-acciones">
-            <button>Ver detalles</button>
-            <button disabled={producto.stock <= 0}>
+            <button onClick={() => onVerDetalles?.(producto)}>Ver detalles</button>
+            <button disabled={producto.stock <= 0} onClick={() => onAgregar?.(producto)}>
                 {producto.stock > 0 ? "Agregar" : "Agotado"}
             </button>
             </div>

@@ -10,12 +10,13 @@ import Modal from './components/Modal'
 import FormLogin from './components/FormLogin'
 import FormRegistro from './components/FormRegistro'
 import FormDatos from './components/FormDatos'
+import ProductoDetalle from './components/ProductoDetalle'
 import './App.css'
 import Catalogo from './components/Catalogo';
 import type { Categoria, CategoriaGuardar, Producto, ProductoGuardar } from './types/catalogo';
 
 function App() {
-  const [sesionIniciada, setSesionIniciada] = useState(true)
+  const [sesionIniciada, setSesionIniciada] = useState(false)
   // TODO: el rol vendrá del usuario que devuelva el login
   const [rolUsuario] = useState<Rol>('Administrador')
   const esAdmin = sesionIniciada && rolUsuario === 'Administrador'
@@ -94,6 +95,13 @@ function App() {
 
   const cerrarModal = () => setModal(null)
 
+  const [productoDetalle, setProductoDetalle] = useState<Producto | null>(null)
+
+  const agregarAlCarrito = (producto: Producto) => {
+    // TODO: llamar al hook que agrega al carrito (POST /carrito)
+    console.log('agregar al carrito', producto.id)
+  }
+
 
   const textoBuscado = busqueda.trim().toLowerCase()
   const productosFiltrados = productos.filter(
@@ -124,6 +132,8 @@ function App() {
           categorias={categorias.filter((c) => c.activa)}
           categoriaId={categoriaId}
           onCategoria={setCategoriaId}
+          onVerDetalles={setProductoDetalle}
+          onAgregar={agregarAlCarrito}
         />
       )}
 
@@ -144,6 +154,22 @@ function App() {
           onCambiarEstado={cambiarEstadoPedido}
         />
       )}
+
+      <Modal
+        abierto={productoDetalle !== null}
+        titulo={productoDetalle?.nombre}
+        onCerrar={() => setProductoDetalle(null)}
+      >
+        {productoDetalle && (
+          <ProductoDetalle
+            producto={productoDetalle}
+            onAgregar={(producto) => {
+              agregarAlCarrito(producto)
+              setProductoDetalle(null)
+            }}
+          />
+        )}
+      </Modal>
 
       <Modal abierto={modal === 'login'} titulo="Identifícate" onCerrar={cerrarModal}>
         {/* TODO: conectar el hook de login */}
