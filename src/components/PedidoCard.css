@@ -1,0 +1,88 @@
+.pedido_card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.pedido_card_cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.pedido_card_titulo {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.pedido_card_fecha {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.pedido_card_productos {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f3f4f6;
+  list-style: none;
+}
+
+.pedido_card_productos li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  color: #374151;
+}
+
+.pedido_card_direccion {
+  margin: 0;
+  font-size: 14px;
+  color: #374151;
+}
+
+.pedido_card_direccion span {
+  color: #6b7280;
+}
+
+.pedido_card_pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pedido_card_total {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.pedido_card_total span {
+  margin-right: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.pedido_card_cancelar {
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fef2f2;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #b91c1c;
+  cursor: pointer;
+}

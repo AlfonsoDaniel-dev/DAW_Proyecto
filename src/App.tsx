@@ -1,15 +1,92 @@
 import { useState } from 'react'
 import Header from './components/Header'
+import type { Pantalla } from './components/Header'
+import MisPedidos from './pages/MisPedidos'
+import Admin from './pages/Admin'
+import { categoriasPrueba, pedidosPrueba, productosPrueba } from './datosPrueba'
+import type { EstadoPedido, Pedido } from './types/pedido'
+import type { Rol } from './types/usuario'
 import Modal from './components/Modal'
 import FormLogin from './components/FormLogin'
 import FormRegistro from './components/FormRegistro'
 import FormDatos from './components/FormDatos'
 import './App.css'
 import Catalogo from './components/Catalogo';
-import type { Categoria, Producto } from './types/catalogo';
+import type { Categoria, CategoriaGuardar, Producto, ProductoGuardar } from './types/catalogo';
 
 function App() {
-  const [sesionIniciada, setSesionIniciada] = useState(false)
+  const [sesionIniciada, setSesionIniciada] = useState(true)
+  // TODO: el rol vendrá del usuario que devuelva el login
+  const [rolUsuario] = useState<Rol>('Administrador')
+  const esAdmin = sesionIniciada && rolUsuario === 'Administrador'
+
+  const [pantalla, setPantalla] = useState<Pantalla>('catalogo')
+  // TODO: reemplazar por los pedidos del usuario que devuelva la API
+  const [pedidos, setPedidos] = useState<Pedido[]>(pedidosPrueba)
+  // TODO: reemplazar por los productos y categorías de la API
+  const [productos, setProductos] = useState<Producto[]>(productosPrueba)
+  const [categorias, setCategorias] = useState<Categoria[]>(categoriasPrueba)
+
+  const guardarCategoria = (id: number | null, datos: CategoriaGuardar) => {
+    // TODO: llamar al hook que crea (POST) o edita (PUT) la categoría
+    if (id === null) {
+      setCategorias((actuales) => [
+        ...actuales,
+        { ...datos, id: Math.max(0, ...actuales.map((c) => c.id)) + 1, activa: true },
+      ])
+      return
+    }
+    setCategorias((actuales) => actuales.map((c) => (c.id === id ? { ...c, ...datos } : c)))
+    // Mantener el nombre de la categoría al día en los productos
+    setProductos((actuales) =>
+      actuales.map((p) => (p.categoriaId === id ? { ...p, categoriaNombre: datos.nombre } : p))
+    )
+  }
+
+  const cambiarActivaCategoria = (id: number) => {
+    // TODO: llamar al hook que activa / desactiva la categoría
+    setCategorias((actuales) => actuales.map((c) => (c.id === id ? { ...c, activa: !c.activa } : c)))
+  }
+
+  const guardarProducto = (id: number | null, datos: ProductoGuardar) => {
+    // TODO: llamar al hook que crea (POST) o edita (PUT) el producto
+    const categoriaNombre = categorias.find((c) => c.id === datos.categoriaId)?.nombre ?? ''
+    setProductos((actuales) =>
+      id === null
+        ? [
+            ...actuales,
+            { ...datos, id: Math.max(0, ...actuales.map((p) => p.id)) + 1, activo: true, categoriaNombre },
+          ]
+        : actuales.map((p) => (p.id === id ? { ...p, ...datos, categoriaNombre } : p))
+    )
+  }
+
+  const cambiarActivoProducto = (id: number) => {
+    // TODO: llamar al hook que activa / desactiva el producto
+    setProductos((actuales) => actuales.map((p) => (p.id === id ? { ...p, activo: !p.activo } : p)))
+  }
+
+  const navegar = (destino: Pantalla) => {
+    if (destino === 'pedidos' && !sesionIniciada) {
+      setModal('login')
+      return
+    }
+    if (destino === 'admin' && !esAdmin) return
+    setPantalla(destino)
+  }
+
+  const cancelarPedido = (id: number) => {
+    // TODO: llamar al hook que cambia el estado del pedido a Cancelado
+    setPedidos((actuales) =>
+      actuales.map((p) => (p.id === id ? { ...p, estado: 'Cancelado' } : p))
+    )
+  }
+
+  const cambiarEstadoPedido = (id: number, estado: EstadoPedido) => {
+    // TODO: llamar al hook que cambia el estado del pedido (admin)
+    setPedidos((actuales) => actuales.map((p) => (p.id === id ? { ...p, estado } : p)))
+  }
+
   const [modal, setModal] = useState<'login' | 'registro' | 'datos' | null>(null)
 
   const [busqueda, setBusqueda] = useState('')
@@ -17,73 +94,11 @@ function App() {
 
   const cerrarModal = () => setModal(null)
 
-  // TODO: reemplazar por las categorías de la API
-  const categoriasPrueba: Categoria[] = [
-    { id: 5, nombre: 'Aviones de Carga', descripcion: '', activa: true },
-    { id: 6, nombre: 'Aviones Comerciales', descripcion: '', activa: true },
-    { id: 7, nombre: 'Avionetas', descripcion: '', activa: true },
-    { id: 8, nombre: 'Helicópteros', descripcion: '', activa: true },
-  ]
-  const productosPrueba: Producto[] = [{
-    id: 1,
-    nombre: "ZuñiFly 777",
-    descripcion: "Avioneta anfibia bla bla bla",
-    precio: 420,
-    stock: 10,
-    imagenUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Air_india_b747-400_vt-esn_arp.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original",
-    activo: true,
-    categoriaId: 7,
-    categoriaNombre: "Avionetas"
-  },
-  {
-    id: 2,
-    nombre: "LuisMi Flyer",
-    descripcion: "Avion Comercial de Pasajeros",
-    precio: 800,
-    stock: 0,
-    imagenUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Air_india_b747-400_vt-esn_arp.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original",
-    activo: true,
-    categoriaId: 6,
-    categoriaNombre: "Aviones Comerciales"
-  },
-  {
-    id: 3,
-    nombre: "TurboPlane 3000",
-    descripcion: "Avion de carga de alta velocidad",
-    precio: 420,
-    stock: 5,
-    imagenUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Air_india_b747-400_vt-esn_arp.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original",
-    activo: true,
-    categoriaId: 5,
-    categoriaNombre: "Aviones de Carga"
-  },
-  {
-    id: 4,
-    nombre: "TurboPlane 3000",
-    descripcion: "Avion de carga de alta velocidad",
-    precio: 420,
-    stock: 5,
-    imagenUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Air_india_b747-400_vt-esn_arp.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original",
-    activo: true,
-    categoriaId: 5,
-    categoriaNombre: "Aviones de Carga"
-  },
-  {
-    id: 4,
-    nombre: "TurboPlane 3000",
-    descripcion: "Avion de carga de alta velocidad",
-    precio: 420,
-    stock: 5,
-    imagenUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Air_india_b747-400_vt-esn_arp.jpg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original",
-    activo: true,
-    categoriaId: 5,
-    categoriaNombre: "Aviones de Carga"
-  }
-  ];
 
   const textoBuscado = busqueda.trim().toLowerCase()
-  const productosFiltrados = productosPrueba.filter(
+  const productosFiltrados = productos.filter(
     (p) =>
+      p.activo &&
       (categoriaId === null || p.categoriaId === categoriaId) &&
       p.nombre.toLowerCase().includes(textoBuscado)
   )
@@ -94,14 +109,41 @@ function App() {
         sesionIniciada={sesionIniciada}
         onUsuarioClick={() => setModal(sesionIniciada ? 'datos' : 'login')}
         busqueda={busqueda}
-        onBuscar={setBusqueda}
+        onBuscar={(texto) => {
+          setBusqueda(texto)
+          setPantalla('catalogo')
+        }}
+        pantalla={pantalla}
+        onNavegar={navegar}
+        esAdmin={esAdmin}
       />
-      <Catalogo
-        productos={productosFiltrados}
-        categorias={categoriasPrueba}
-        categoriaId={categoriaId}
-        onCategoria={setCategoriaId}
-      />
+
+      {pantalla === 'catalogo' && (
+        <Catalogo
+          productos={productosFiltrados}
+          categorias={categorias.filter((c) => c.activa)}
+          categoriaId={categoriaId}
+          onCategoria={setCategoriaId}
+        />
+      )}
+
+      {pantalla === 'pedidos' && sesionIniciada && (
+        <MisPedidos pedidos={pedidos} onCancelar={cancelarPedido} />
+      )}
+
+      {/* Aunque se intente abrir, no se muestra si no es administrador */}
+      {pantalla === 'admin' && esAdmin && (
+        <Admin
+          pedidos={pedidos}
+          productos={productos}
+          categorias={categorias}
+          onGuardarProducto={guardarProducto}
+          onCambiarActivoProducto={cambiarActivoProducto}
+          onGuardarCategoria={guardarCategoria}
+          onCambiarActivaCategoria={cambiarActivaCategoria}
+          onCambiarEstado={cambiarEstadoPedido}
+        />
+      )}
 
       <Modal abierto={modal === 'login'} titulo="Identifícate" onCerrar={cerrarModal}>
         {/* TODO: conectar el hook de login */}
