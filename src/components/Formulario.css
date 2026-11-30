@@ -111,3 +111,7 @@
   object-fit: cover;
   border-radius: 10px;
 }
+
+.formulario_fila .formulario_campo--ancho {
+  flex: 2;
+}

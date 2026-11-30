@@ -11,6 +11,8 @@ interface FormDatosProps {
   /** Mensaje de error que venga de la API. */
   error?: string
   cargando?: boolean
+  /** Abre el modal de direcciones. */
+  onAdministrarDirecciones?: () => void
 }
 
 type Campo = {
@@ -29,7 +31,13 @@ const CAMPOS: Campo[] = [
 
 const VACIO: ActualizarPerfil = { nombre: '', apellidos: '', correo: '', telefono: '' }
 
-function FormDatos({ datosIniciales, onEnviar, error, cargando = false }: FormDatosProps) {
+function FormDatos({
+  datosIniciales,
+  onEnviar,
+  error,
+  cargando = false,
+  onAdministrarDirecciones,
+}: FormDatosProps) {
   // Solo guarda lo que el usuario quiere cambiar. Vacío = no cambiar.
   const [nuevos, setNuevos] = useState<ActualizarPerfil>(VACIO)
 
@@ -85,6 +93,14 @@ function FormDatos({ datosIniciales, onEnviar, error, cargando = false }: FormDa
       >
         {cargando ? 'Guardando...' : 'Guardar cambios'}
       </button>
+
+      {onAdministrarDirecciones && (
+        <p className="formulario_pie">
+          <button type="button" className="formulario_enlace" onClick={onAdministrarDirecciones}>
+            Administrar mis direcciones
+          </button>
+        </p>
+      )}
     </form>
   )
 }

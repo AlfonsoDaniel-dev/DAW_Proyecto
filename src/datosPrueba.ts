@@ -1,5 +1,6 @@
 import type { Pedido } from './types/pedido'
 import type { Categoria, Producto } from './types/catalogo'
+import type { Direccion } from './types/direccion'
 
 // TODO: borrar cuando los datos vengan de la API
 export const pedidosPrueba: Pedido[] = [
@@ -111,3 +112,29 @@ export const productosPrueba: Producto[] = [{
   categoriaNombre: "Aviones de Carga"
 }
 ];
+
+// TODO: borrar cuando las direcciones vengan de la API
+export const direccionesPrueba: Direccion[] = [
+  {
+    id: 1,
+    calle: 'Av. Reforma',
+    numero: '123',
+    colonia: 'Centro',
+    ciudad: 'Ciudad de México',
+    estado: 'CDMX',
+    codigoPostal: '06000',
+    referencias: 'Edificio gris, timbre 4B',
+    esPredeterminada: true,
+  },
+  {
+    id: 2,
+    calle: 'Calle Hidalgo',
+    numero: '45',
+    colonia: 'Americana',
+    ciudad: 'Guadalajara',
+    estado: 'Jalisco',
+    codigoPostal: '44100',
+    referencias: null,
+    esPredeterminada: false,
+  },
+]
