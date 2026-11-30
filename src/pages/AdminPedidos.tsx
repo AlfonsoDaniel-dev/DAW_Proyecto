@@ -1,17 +1,8 @@
 import { useState } from 'react'
 import type { EstadoPedido, Pedido } from '../types/pedido'
-import { ESTADOS_PEDIDO } from '../types/pedido'
+import { ESTADOS_PEDIDO, TRANSICIONES_PEDIDO } from '../types/pedido'
 import EstadoBadge from '../components/EstadoBadge'
 import { formatoFecha, formatoPrecio } from '../utils/formato'
-
-/** Estados a los que se puede pasar desde cada estado. */
-const SIGUIENTES: Record<EstadoPedido, EstadoPedido[]> = {
-  Pendiente: ['Pagado', 'Cancelado'],
-  Pagado: ['Enviado', 'Cancelado'],
-  Enviado: ['Entregado', 'Cancelado'],
-  Entregado: [],
-  Cancelado: [],
-}
 
 interface AdminPedidosProps {
   pedidos: Pedido[]
@@ -64,7 +55,7 @@ function AdminPedidos({ pedidos, onCambiarEstado }: AdminPedidosProps) {
           </thead>
           <tbody>
             {visibles.map((p) => {
-              const opciones = SIGUIENTES[p.estado]
+              const opciones = TRANSICIONES_PEDIDO[p.estado]
               return (
                 <tr key={p.id}>
                   <td>#{p.id}</td>
