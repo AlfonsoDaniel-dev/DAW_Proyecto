@@ -1,8 +1,13 @@
 import { useState } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Header from './components/Header'
-import type { Pantalla } from './components/Header'
 import MisPedidos from './pages/MisPedidos'
 import Admin from './pages/Admin'
+import AdminResumen from './pages/AdminResumen'
+import AdminProductos from './pages/AdminProductos'
+import AdminCategorias from './pages/AdminCategorias'
+import AdminPedidos from './pages/AdminPedidos'
+import type { Resumen } from './types/admin'
 import { categoriasPrueba, pedidosPrueba, productosPrueba } from './datosPrueba'
 import type { EstadoPedido, Pedido } from './types/pedido'
 import type { Rol } from './types/usuario'
@@ -16,12 +21,13 @@ import Catalogo from './components/Catalogo';
 import type { Categoria, CategoriaGuardar, Producto, ProductoGuardar } from './types/catalogo';
 
 function App() {
-  const [sesionIniciada, setSesionIniciada] = useState(false)
+  const [sesionIniciada, setSesionIniciada] = useState(true)
   // TODO: el rol vendrá del usuario que devuelva el login
   const [rolUsuario] = useState<Rol>('Administrador')
   const esAdmin = sesionIniciada && rolUsuario === 'Administrador'
 
-  const [pantalla, setPantalla] = useState<Pantalla>('catalogo')
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
   // TODO: reemplazar por los pedidos del usuario que devuelva la API
   const [pedidos, setPedidos] = useState<Pedido[]>(pedidosPrueba)
   // TODO: reemplazar por los productos y categorías de la API
@@ -67,15 +73,6 @@ function App() {
     setProductos((actuales) => actuales.map((p) => (p.id === id ? { ...p, activo: !p.activo } : p)))
   }
 
-  const navegar = (destino: Pantalla) => {
-    if (destino === 'pedidos' && !sesionIniciada) {
-      setModal('login')
-      return
-    }
-    if (destino === 'admin' && !esAdmin) return
-    setPantalla(destino)
-  }
-
   const cancelarPedido = (id: number) => {
     // TODO: llamar al hook que cambia el estado del pedido a Cancelado
     setPedidos((actuales) =>
@@ -111,6 +108,15 @@ function App() {
       p.nombre.toLowerCase().includes(textoBuscado)
   )
 
+  // TODO: el resumen vendrá ya calculado de la API (GET /admin/resumen)
+  const resumen: Resumen = {
+    totalPedidos: pedidos.length,
+    ventasTotales: pedidos
+      .filter((p) => p.estado !== 'Cancelado')
+      .reduce((suma, p) => suma + p.total, 0),
+    productosPocoStock: productos.filter((p) => p.activo && p.stock <= 5),
+  }
+
   return (
     <>
       <Header
@@ -119,41 +125,70 @@ function App() {
         busqueda={busqueda}
         onBuscar={(texto) => {
           setBusqueda(texto)
-          setPantalla('catalogo')
+          if (pathname !== '/') navigate('/')
         }}
-        pantalla={pantalla}
-        onNavegar={navegar}
         esAdmin={esAdmin}
       />
 
-      {pantalla === 'catalogo' && (
-        <Catalogo
-          productos={productosFiltrados}
-          categorias={categorias.filter((c) => c.activa)}
-          categoriaId={categoriaId}
-          onCategoria={setCategoriaId}
-          onVerDetalles={setProductoDetalle}
-          onAgregar={agregarAlCarrito}
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Catalogo
+              productos={productosFiltrados}
+              categorias={categorias.filter((c) => c.activa)}
+              categoriaId={categoriaId}
+              onCategoria={setCategoriaId}
+              onVerDetalles={setProductoDetalle}
+              onAgregar={agregarAlCarrito}
+            />
+          }
         />
-      )}
 
-      {pantalla === 'pedidos' && sesionIniciada && (
-        <MisPedidos pedidos={pedidos} onCancelar={cancelarPedido} />
-      )}
-
-      {/* Aunque se intente abrir, no se muestra si no es administrador */}
-      {pantalla === 'admin' && esAdmin && (
-        <Admin
-          pedidos={pedidos}
-          productos={productos}
-          categorias={categorias}
-          onGuardarProducto={guardarProducto}
-          onCambiarActivoProducto={cambiarActivoProducto}
-          onGuardarCategoria={guardarCategoria}
-          onCambiarActivaCategoria={cambiarActivaCategoria}
-          onCambiarEstado={cambiarEstadoPedido}
+        <Route
+          path="/pedidos"
+          element={
+            sesionIniciada ? (
+              <MisPedidos pedidos={pedidos} onCancelar={cancelarPedido} />
+            ) : (
+              <Navigate to="/" replace />
+            )
+          }
         />
-      )}
+
+        {/* Si no es administrador, cualquier ruta /admin regresa al catálogo */}
+        <Route path="/admin" element={esAdmin ? <Admin /> : <Navigate to="/" replace />}>
+          <Route index element={<AdminResumen resumen={resumen} />} />
+          <Route
+            path="productos"
+            element={
+              <AdminProductos
+                productos={productos}
+                categorias={categorias}
+                onGuardar={guardarProducto}
+                onCambiarActivo={cambiarActivoProducto}
+              />
+            }
+          />
+          <Route
+            path="categorias"
+            element={
+              <AdminCategorias
+                categorias={categorias}
+                productos={productos}
+                onGuardar={guardarCategoria}
+                onCambiarActiva={cambiarActivaCategoria}
+              />
+            }
+          />
+          <Route
+            path="pedidos"
+            element={<AdminPedidos pedidos={pedidos} onCambiarEstado={cambiarEstadoPedido} />}
+          />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
 
       <Modal
         abierto={productoDetalle !== null}
