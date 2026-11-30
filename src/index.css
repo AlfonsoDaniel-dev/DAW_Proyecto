@@ -1,9 +1,156 @@
+/* ---------- Tokens ---------- */
+:root {
+  --azul: #2563eb;
+  --azul-oscuro: #1d4ed8;
+  --azul-suave: #eff6ff;
+  --tinta: #111827;
+  --texto: #4b5563;
+  --gris: #6b7280;
+  --borde: #e5e7eb;
+  --fondo-suave: #f9fafb;
+
+  /* Márgenes laterales: 16px en móvil, crecen con la pantalla */
+  --margen: clamp(16px, 4vw, 28px);
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-salida: cubic-bezier(0.4, 0, 1, 1);
+  --rapido: 160ms;
+  --medio: 240ms;
+
+  color-scheme: light;
+}
+
 * {
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
+  min-width: 320px;
   font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
   background: #fff;
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: clamp(26px, 6vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Interacciones ---------- */
+
+/* Todos los botones responden: cambian de color al pasar y se hunden al presionar */
+button {
+  transition:
+    transform var(--rapido) var(--ease),
+    background-color var(--medio) var(--ease),
+    border-color var(--medio) var(--ease),
+    color var(--medio) var(--ease),
+    box-shadow var(--medio) var(--ease),
+    opacity var(--medio) var(--ease);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+/* Entrada de cada vista al navegar */
+.vista {
+  animation: vista_entrada 360ms var(--ease) both;
+}
+
+@keyframes vista_entrada {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------- Skeleton ---------- */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #eef0f3;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  animation: skeleton_brillo 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton_brillo {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Solo para lectores de pantalla */
+.solo_lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sin movimiento si el sistema lo pide: todo queda visible y quieto */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .skeleton::after {
+    display: none;
+  }
 }

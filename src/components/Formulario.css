@@ -115,3 +115,68 @@
 .formulario_fila .formulario_campo--ancho {
   flex: 2;
 }
+
+/* ---------- Responsive y movimiento ---------- */
+
+/* En móvil los campos en fila se apilan */
+.formulario_fila {
+  flex-direction: column;
+}
+
+@media (min-width: 480px) {
+  .formulario_fila {
+    flex-direction: row;
+  }
+}
+
+.formulario_campo input,
+.formulario_campo select,
+.formulario_campo textarea {
+  /* 16px evita el zoom automático de iOS */
+  font-size: 16px;
+  transition:
+    border-color var(--medio) var(--ease),
+    box-shadow var(--medio) var(--ease),
+    background-color var(--medio) var(--ease);
+}
+
+.formulario_campo input:focus,
+.formulario_campo select:focus,
+.formulario_campo textarea:focus {
+  border-color: var(--azul);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.formulario_error {
+  animation: formulario_sacudida 360ms var(--ease);
+}
+
+@keyframes formulario_sacudida {
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.formulario_boton {
+  height: 48px;
+}
+
+.formulario_boton:hover:not(:disabled) {
+  background: var(--azul-oscuro);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3);
+}
+
+.formulario_enlace {
+  min-height: 44px;
+}
+
+.formulario_enlace:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

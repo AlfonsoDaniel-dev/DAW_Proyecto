@@ -55,4 +55,27 @@ function PedidoCard({ pedido, onCancelar }: PedidoCardProps) {
   )
 }
 
+/** Tarjeta de carga con la misma forma que PedidoCard. */
+export function PedidoCardSkeleton() {
+  return (
+    <div className="pedido_card pedido_card--skeleton" aria-hidden="true">
+      <div className="pedido_card_cabecera">
+        <div>
+          <div className="skeleton" style={{ width: 130, height: 20 }} />
+          <div className="skeleton" style={{ width: 170, height: 14, marginTop: 8 }} />
+        </div>
+        <div className="skeleton" style={{ width: 84, height: 26, borderRadius: 999 }} />
+      </div>
+      <div className="pedido_card_productos">
+        <div className="skeleton" style={{ width: '70%', height: 14 }} />
+        <div className="skeleton" style={{ width: '55%', height: 14 }} />
+      </div>
+      <div className="skeleton" style={{ width: '85%', height: 14 }} />
+      <div className="pedido_card_pie">
+        <div className="skeleton" style={{ width: 140, height: 22 }} />
+      </div>
+    </div>
+  )
+}
+
 export default PedidoCard

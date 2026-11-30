@@ -28,8 +28,7 @@ function Header({
 }: HeaderProps) {
   return (
     <header className="header">
-      <div className="header_izquierda">
-        <Link to="/" className="header_marca">
+      <Link to="/" className="header_marca" aria-label="Aero Store, ir al catálogo">
           <span className="header_logo">
             <svg
               width="22"
@@ -46,9 +45,9 @@ function Header({
             </svg>
           </span>
           <span className="header_titulo">Aero Store</span>
-        </Link>
+      </Link>
 
-        <nav className="header_nav">
+      <nav className="header_nav" aria-label="Secciones">
           <NavLink to="/" end className={claseLink}>
             Catálogo
           </NavLink>
@@ -67,8 +66,7 @@ function Header({
               Administración
             </NavLink>
           )}
-        </nav>
-      </div>
+      </nav>
 
       <div className="header_busqueda">
         <svg
@@ -86,7 +84,8 @@ function Header({
           <path d="m21 21-4.3-4.3" />
         </svg>
         <input
-          type="text"
+          type="search"
+          aria-label="Buscar avión por nombre"
           placeholder="Buscar avión por nombre"
           value={busqueda}
           onChange={(e) => onBuscar?.(e.target.value)}
@@ -98,6 +97,7 @@ function Header({
           type="button"
           className="header_usuario"
           onClick={onUsuarioClick}
+          aria-label={sesionIniciada ? 'Datos personales' : 'Identifícate'}
         >
           <svg
             width="24"
@@ -113,10 +113,15 @@ function Header({
             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
             <circle cx="12" cy="7" r="4" />
           </svg>
-          <span>{sesionIniciada ? 'Datos personales' : 'Identifícate'}</span>
+          <span className="header_etiqueta">{sesionIniciada ? 'Datos personales' : 'Identifícate'}</span>
         </button>
 
-        <button type="button" className="header_carrito" onClick={onCarritoClick}>
+        <button
+          type="button"
+          className="header_carrito"
+          onClick={onCarritoClick}
+          aria-label={`Carrito, ${cantidadCarrito} artículos`}
+        >
           <svg
             width="24"
             height="24"
@@ -132,8 +137,11 @@ function Header({
             <path d="M3 6h18" />
             <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
-          <span>Carrito</span>
-          <span className="header_coso">{cantidadCarrito}</span>
+          <span className="header_etiqueta">Carrito</span>
+          {/* La key reinicia la animación cada vez que cambia el total */}
+          <span key={cantidadCarrito} className="header_coso">
+            {cantidadCarrito}
+          </span>
         </button>
       </div>
     </header>
