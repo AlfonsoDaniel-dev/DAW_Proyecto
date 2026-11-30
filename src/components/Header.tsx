@@ -1,6 +1,8 @@
+import { Link, NavLink } from 'react-router-dom'
 import './Header.css'
 
-export type Pantalla = 'catalogo' | 'pedidos' | 'admin'
+const claseLink = ({ isActive }: { isActive: boolean }) =>
+  `header_link ${isActive ? 'header_link--active' : ''}`
 
 interface HeaderProps {
   sesionIniciada?: boolean
@@ -8,8 +10,6 @@ interface HeaderProps {
   onUsuarioClick?: () => void
   busqueda?: string
   onBuscar?: (texto: string) => void
-  pantalla?: Pantalla
-  onNavegar?: (pantalla: Pantalla) => void
   /** Solo los administradores ven el enlace de Administración. */
   esAdmin?: boolean
 }
@@ -19,14 +19,12 @@ function Header({
   onUsuarioClick,
   busqueda = '',
   onBuscar,
-  pantalla = 'catalogo',
-  onNavegar,
   esAdmin = false,
 }: HeaderProps) {
   return (
     <header className="header">
       <div className="header_izquierda">
-        <a href="/" className="header_marca">
+        <Link to="/" className="header_marca">
           <span className="header_logo">
             <svg
               width="22"
@@ -43,31 +41,26 @@ function Header({
             </svg>
           </span>
           <span className="header_titulo">Aero Store</span>
-        </a>
+        </Link>
 
         <nav className="header_nav">
-          <button
-            type="button"
-            className={`header_link ${pantalla === 'catalogo' ? 'header_link--active' : ''}`}
-            onClick={() => onNavegar?.('catalogo')}
-          >
+          <NavLink to="/" end className={claseLink}>
             Catálogo
-          </button>
-          <button
-            type="button"
-            className={`header_link ${pantalla === 'pedidos' ? 'header_link--active' : ''}`}
-            onClick={() => onNavegar?.('pedidos')}
-          >
-            Mis pedidos
-          </button>
-          {esAdmin && (
-            <button
-              type="button"
-              className={`header_link ${pantalla === 'admin' ? 'header_link--active' : ''}`}
-              onClick={() => onNavegar?.('admin')}
-            >
-              Administración
+          </NavLink>
+          {sesionIniciada ? (
+            <NavLink to="/pedidos" className={claseLink}>
+              Mis pedidos
+            </NavLink>
+          ) : (
+            // Sin sesión, "Mis pedidos" abre el inicio de sesión
+            <button type="button" className="header_link" onClick={onUsuarioClick}>
+              Mis pedidos
             </button>
+          )}
+          {esAdmin && (
+            <NavLink to="/admin" className={claseLink}>
+              Administración
+            </NavLink>
           )}
         </nav>
       </div>

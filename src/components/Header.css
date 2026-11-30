@@ -140,3 +140,8 @@
   font-size: 14px;
   font-weight: 700;
 }
+
+/* NavLink se renderiza como <a> */
+a.header_link {
+  display: inline-block;
+}

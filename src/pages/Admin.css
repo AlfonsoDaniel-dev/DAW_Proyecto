@@ -244,3 +244,8 @@
 .admin_tabla_nombre {
   font-weight: 600;
 }
+
+/* NavLink se renderiza como <a> */
+a.admin_menu_opcion {
+  text-decoration: none;
+}
