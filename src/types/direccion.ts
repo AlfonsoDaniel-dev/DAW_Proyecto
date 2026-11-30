@@ -17,5 +17,5 @@ export interface DireccionGuardar {
   ciudad: string;
   estado: string;
   codigoPostal: string;
-  referencias?: string;
+  referencias?: string | null;
 }

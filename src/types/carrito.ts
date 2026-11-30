@@ -17,8 +17,13 @@ export interface Carrito {
 
 export interface AgregarCarrito {
   productoId: number;
-  cantidad: number;
+  /** Si se omite, el backend usa 1. */
+  cantidad?: number;
 }
+
+/** Constantes de CarritoService: envío de $99, gratis desde $999 de subtotal. */
+export const COSTO_ENVIO = 99;
+export const MINIMO_ENVIO_GRATIS = 999;
 
 export interface Cantidad {
   cantidad: number;

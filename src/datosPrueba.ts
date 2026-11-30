@@ -11,8 +11,8 @@ export const pedidosPrueba: Pedido[] = [
     metodoPago: 'Tarjeta',
     direccionEnvio: 'Av. Reforma 123, Col. Centro, CDMX, 06000',
     subtotal: 1220,
-    costoEnvio: 150,
-    total: 1370,
+    costoEnvio: 0,
+    total: 1220,
     detalles: [
       { productoId: 1, nombreProducto: 'ZuñiFly 777', precioUnitario: 420, cantidad: 1, subtotal: 420 },
       { productoId: 2, nombreProducto: 'LuisMi Flyer', precioUnitario: 800, cantidad: 1, subtotal: 800 },
@@ -26,8 +26,8 @@ export const pedidosPrueba: Pedido[] = [
     metodoPago: 'Transferencia',
     direccionEnvio: 'Calle Hidalgo 45, Guadalajara, Jal., 44100',
     subtotal: 840,
-    costoEnvio: 150,
-    total: 990,
+    costoEnvio: 99,
+    total: 939,
     detalles: [
       { productoId: 3, nombreProducto: 'TurboPlane 3000', precioUnitario: 420, cantidad: 2, subtotal: 840 },
     ],
@@ -40,8 +40,8 @@ export const pedidosPrueba: Pedido[] = [
     metodoPago: 'ContraEntrega',
     direccionEnvio: 'Av. Reforma 123, Col. Centro, CDMX, 06000',
     subtotal: 420,
-    costoEnvio: 150,
-    total: 570,
+    costoEnvio: 99,
+    total: 519,
     detalles: [
       { productoId: 1, nombreProducto: 'ZuñiFly 777', precioUnitario: 420, cantidad: 1, subtotal: 420 },
     ],
