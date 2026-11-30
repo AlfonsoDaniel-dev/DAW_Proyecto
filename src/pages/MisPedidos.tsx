@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import type { EstadoPedido, Pedido } from '../types/pedido'
 import { ESTADOS_PEDIDO } from '../types/pedido'
-import PedidoCard from '../components/PedidoCard'
+import PedidoCard, { PedidoCardSkeleton } from '../components/PedidoCard'
+import { useCargaSimulada } from '../hooks/useCargaSimulada'
 import Modal from '../components/Modal'
 import './MisPedidos.css'
 
@@ -14,6 +15,8 @@ interface MisPedidosProps {
 function MisPedidos({ pedidos, onCancelar }: MisPedidosProps) {
   const [filtro, setFiltro] = useState<EstadoPedido | null>(null)
   const [porCancelar, setPorCancelar] = useState<Pedido | null>(null)
+  // Skeletons al entrar y al cambiar de filtro
+  const cargando = useCargaSimulada(filtro ?? 'todos')
 
   // Pendientes primero, luego del más reciente al más antiguo
   const visibles = pedidos
@@ -30,13 +33,14 @@ function MisPedidos({ pedidos, onCancelar }: MisPedidosProps) {
   }
 
   return (
-    <section className="mis_pedidos">
+    <section className="mis_pedidos vista">
       <h1>Mis pedidos</h1>
 
-      <div className="mis_pedidos_filtros">
+      <div className="mis_pedidos_filtros" role="group" aria-label="Filtrar por estado">
         <button
           type="button"
           className={`mis_pedidos_filtro ${filtro === null ? 'mis_pedidos_filtro--activo' : ''}`}
+          aria-pressed={filtro === null}
           onClick={() => setFiltro(null)}
         >
           Todos
@@ -46,6 +50,7 @@ function MisPedidos({ pedidos, onCancelar }: MisPedidosProps) {
             type="button"
             key={estado}
             className={`mis_pedidos_filtro ${filtro === estado ? 'mis_pedidos_filtro--activo' : ''}`}
+            aria-pressed={filtro === estado}
             onClick={() => setFiltro(estado)}
           >
             {estado}
@@ -53,7 +58,14 @@ function MisPedidos({ pedidos, onCancelar }: MisPedidosProps) {
         ))}
       </div>
 
-      {visibles.length === 0 ? (
+      {cargando ? (
+        <div className="mis_pedidos_lista" aria-busy="true">
+          <span className="solo_lector" role="status">Cargando pedidos…</span>
+          {Array.from({ length: 3 }, (_, i) => (
+            <PedidoCardSkeleton key={i} />
+          ))}
+        </div>
+      ) : visibles.length === 0 ? (
         <p className="mis_pedidos_vacio">No tienes pedidos con este estado.</p>
       ) : (
         <div className="mis_pedidos_lista">

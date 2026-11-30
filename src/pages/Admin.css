@@ -249,3 +249,196 @@
 a.admin_menu_opcion {
   text-decoration: none;
 }
+
+/* ---------- Responsive (mobile first) y movimiento ---------- */
+
+/* Móvil: el menú es una fila de pestañas arriba del contenido */
+.admin {
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px var(--margen) 48px;
+}
+
+.admin_menu {
+  flex-direction: row;
+  width: auto;
+  margin: 0 calc(var(--margen) * -1);
+  padding: 0 var(--margen) 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--borde);
+}
+
+.admin_menu::-webkit-scrollbar {
+  display: none;
+}
+
+.admin_menu_titulo {
+  display: none;
+}
+
+.admin_menu_opcion {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-height: 44px;
+  white-space: nowrap;
+  transition: background-color var(--medio) var(--ease), color var(--medio) var(--ease);
+}
+
+.admin_menu_opcion:hover:not(.admin_menu_opcion--activa) {
+  background: var(--fondo-suave);
+  color: var(--tinta);
+}
+
+@media (min-width: 900px) {
+  .admin {
+    flex-direction: row;
+    gap: 32px;
+    padding: 24px var(--margen) 48px;
+  }
+
+  .admin_menu {
+    flex-direction: column;
+    width: 220px;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border-bottom: none;
+  }
+
+  .admin_menu_titulo {
+    display: block;
+  }
+}
+
+/* Tarjetas del resumen: 1 columna en móvil, 3 desde 640px */
+.admin_tarjetas {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .admin_tarjetas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.admin_tarjeta {
+  animation: tarjeta_entrada 420ms var(--ease) both;
+}
+
+.admin_tarjeta:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.admin_tarjeta:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+/* Tablas: se desplazan de lado dentro de su caja en pantallas angostas */
+@media (max-width: 899px) {
+  .admin_tabla {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.admin_tabla tbody tr {
+  transition: background-color var(--rapido) var(--ease);
+}
+
+.admin_tabla tbody tr:hover {
+  background: var(--fondo-suave);
+}
+
+/* Barra de búsqueda y filtros: apilada en móvil */
+.admin_barra {
+  flex-wrap: wrap;
+}
+
+.admin_buscar {
+  flex: 1 1 100%;
+  height: 44px;
+  font-size: 16px;
+}
+
+.admin_barra .admin_select,
+.admin_boton {
+  height: 44px;
+}
+
+.admin_barra .admin_select {
+  flex: 1;
+}
+
+@media (min-width: 640px) {
+  .admin_buscar {
+    flex: 1;
+  }
+
+  .admin_barra .admin_select {
+    flex: 0 0 auto;
+  }
+}
+
+.admin_filtros {
+  flex-wrap: nowrap;
+  margin: 0 calc(var(--margen) * -1) 20px;
+  padding: 2px var(--margen);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+@media (min-width: 900px) {
+  .admin_filtros {
+    flex-wrap: wrap;
+    margin: 0 0 20px;
+    padding: 0;
+  }
+}
+
+.admin_filtro {
+  flex-shrink: 0;
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+.admin_filtro:hover:not(.admin_filtro--activo) {
+  border-color: #bfdbfe;
+  background: var(--azul-suave);
+  color: var(--azul);
+}
+
+.admin_boton:hover {
+  background: var(--azul-oscuro);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.admin_accion {
+  min-height: 36px;
+}
+
+.admin_accion:hover {
+  border-color: #d1d5db;
+  background: var(--fondo-suave);
+}
+
+.admin_accion--peligro:hover {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+@keyframes tarjeta_entrada {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Miniatura con tamaño fijo dentro de la celda */
+.admin_tabla_producto img {
+  flex-shrink: 0;
+  max-width: none;
+}

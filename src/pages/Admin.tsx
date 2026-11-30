@@ -14,8 +14,8 @@ function Admin() {
   const actual = SECCIONES.find((s) => s.ruta === pathname.replace(/\/$/, ''))
 
   return (
-    <div className="admin">
-      <aside className="admin_menu">
+    <div className="admin vista">
+      <nav className="admin_menu" aria-label="Secciones de administración">
         <p className="admin_menu_titulo">Administración</p>
         {SECCIONES.map((s) => (
           <NavLink
@@ -29,7 +29,7 @@ function Admin() {
             {s.nombre}
           </NavLink>
         ))}
-      </aside>
+      </nav>
 
       <section className="admin_contenido">
         <h1>{actual?.nombre}</h1>

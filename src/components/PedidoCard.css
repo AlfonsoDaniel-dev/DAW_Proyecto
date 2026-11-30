@@ -86,3 +86,70 @@
   color: #b91c1c;
   cursor: pointer;
 }
+
+/* ---------- Responsive y movimiento ---------- */
+.pedido_card {
+  padding: 16px;
+  animation: tarjeta_entrada 420ms var(--ease) both;
+  transition: box-shadow var(--medio) var(--ease), border-color var(--medio) var(--ease);
+}
+
+.pedido_card--skeleton {
+  animation: none;
+}
+
+@media (hover: hover) {
+  .pedido_card:not(.pedido_card--skeleton):hover {
+    border-color: #d1d5db;
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.07);
+  }
+}
+
+.pedido_card_cabecera {
+  gap: 12px;
+}
+
+.pedido_card_productos li {
+  gap: 12px;
+}
+
+.pedido_card_productos li span:last-child {
+  flex-shrink: 0;
+}
+
+.pedido_card_direccion {
+  overflow-wrap: anywhere;
+}
+
+.pedido_card_pie {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pedido_card_cancelar {
+  height: 44px;
+}
+
+.pedido_card_cancelar:hover {
+  border-color: #fca5a5;
+  background: #fee2e2;
+}
+
+@media (max-width: 479px) {
+  .pedido_card_cancelar {
+    width: 100%;
+  }
+}
+
+@media (min-width: 640px) {
+  .pedido_card {
+    padding: 20px 24px;
+  }
+}
+
+@keyframes tarjeta_entrada {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

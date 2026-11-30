@@ -74,3 +74,55 @@
   background: #dc2626;
   color: #fff;
 }
+
+/* ---------- Responsive y movimiento ---------- */
+.mis_pedidos {
+  padding: 24px var(--margen) 48px;
+}
+
+.mis_pedidos_filtros {
+  margin: 0 calc(var(--margen) * -1) 20px;
+  padding: 2px var(--margen);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mis_pedidos_filtros::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .mis_pedidos_filtros {
+    flex-wrap: wrap;
+    margin: 0 0 24px;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+.mis_pedidos_filtro {
+  flex-shrink: 0;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.mis_pedidos_filtro:hover:not(.mis_pedidos_filtro--activo) {
+  border-color: #bfdbfe;
+  background: var(--azul-suave);
+  color: var(--azul);
+}
+
+.mis_pedidos_volver:hover {
+  background: var(--fondo-suave);
+}
+
+.mis_pedidos_si:hover {
+  background: #b91c1c;
+}
+
+@media (max-width: 479px) {
+  .mis_pedidos_confirmar_botones {
+    flex-direction: column-reverse;
+  }
+}
