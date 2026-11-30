@@ -1,0 +1,246 @@
+.admin {
+  display: flex;
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.admin_menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.admin_menu_titulo {
+  margin: 0 0 8px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #9ca3af;
+}
+
+.admin_menu_opcion {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.admin_menu_opcion--activa {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.admin_contenido {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin_pendiente {
+  color: #6b7280;
+}
+
+.admin_subtitulo {
+  margin: 32px 0 12px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.admin_tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.admin_tarjeta {
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.admin_tarjeta_etiqueta {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.admin_tarjeta_valor {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.admin_tarjeta_valor--alerta {
+  color: #b91c1c;
+}
+
+.admin_filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.admin_filtro {
+  padding: 8px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.admin_filtro--activo {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.admin_tabla {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fff;
+  font-size: 15px;
+}
+
+.admin_tabla th {
+  padding: 12px 16px;
+  background: #f9fafb;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #6b7280;
+}
+
+.admin_tabla td {
+  padding: 12px 16px;
+  border-top: 1px solid #f3f4f6;
+  color: #374151;
+}
+
+.admin_tabla_agotado {
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.admin_tabla_final {
+  color: #9ca3af;
+}
+
+.admin_select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  font-family: inherit;
+  font-size: 14px;
+  color: #111827;
+}
+
+.admin_barra {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.admin_buscar {
+  flex: 1;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.admin_barra .admin_select {
+  height: 40px;
+}
+
+.admin_boton {
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+}
+
+.admin_tabla_producto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.admin_tabla_producto img {
+  width: 48px;
+  height: 36px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.admin_tabla_inactiva td {
+  color: #9ca3af;
+}
+
+.admin_tabla_inactiva img {
+  opacity: 0.5;
+}
+
+.admin_acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.admin_accion {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+}
+
+.admin_accion--peligro {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.admin_tabla_nombre {
+  font-weight: 600;
+}

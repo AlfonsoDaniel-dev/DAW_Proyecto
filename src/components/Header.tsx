@@ -1,14 +1,28 @@
 import './Header.css'
 
+export type Pantalla = 'catalogo' | 'pedidos' | 'admin'
+
 interface HeaderProps {
   sesionIniciada?: boolean
   /** Se ejecuta al hacer clic en "Identifícate" / "Datos personales". */
   onUsuarioClick?: () => void
   busqueda?: string
   onBuscar?: (texto: string) => void
+  pantalla?: Pantalla
+  onNavegar?: (pantalla: Pantalla) => void
+  /** Solo los administradores ven el enlace de Administración. */
+  esAdmin?: boolean
 }
 
-function Header({ sesionIniciada = false, onUsuarioClick, busqueda = '', onBuscar }: HeaderProps) {
+function Header({
+  sesionIniciada = false,
+  onUsuarioClick,
+  busqueda = '',
+  onBuscar,
+  pantalla = 'catalogo',
+  onNavegar,
+  esAdmin = false,
+}: HeaderProps) {
   return (
     <header className="header">
       <div className="header_izquierda">
@@ -30,6 +44,32 @@ function Header({ sesionIniciada = false, onUsuarioClick, busqueda = '', onBusca
           </span>
           <span className="header_titulo">Aero Store</span>
         </a>
+
+        <nav className="header_nav">
+          <button
+            type="button"
+            className={`header_link ${pantalla === 'catalogo' ? 'header_link--active' : ''}`}
+            onClick={() => onNavegar?.('catalogo')}
+          >
+            Catálogo
+          </button>
+          <button
+            type="button"
+            className={`header_link ${pantalla === 'pedidos' ? 'header_link--active' : ''}`}
+            onClick={() => onNavegar?.('pedidos')}
+          >
+            Mis pedidos
+          </button>
+          {esAdmin && (
+            <button
+              type="button"
+              className={`header_link ${pantalla === 'admin' ? 'header_link--active' : ''}`}
+              onClick={() => onNavegar?.('admin')}
+            >
+              Administración
+            </button>
+          )}
+        </nav>
       </div>
 
       <div className="header_busqueda">
