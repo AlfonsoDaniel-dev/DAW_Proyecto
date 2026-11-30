@@ -36,6 +36,7 @@ import type { ItemLocal } from './utils/carrito'
 import type { Direccion, DireccionGuardar } from './types/direccion'
 import './App.css'
 import Catalogo from './components/Catalogo';
+import { useAuthStore } from './stores/authStore';
 import type { Categoria, CategoriaGuardar, Producto, ProductoGuardar } from './types/catalogo';
 
 function App() {
@@ -315,6 +316,12 @@ function App() {
           if (pathname !== '/') navigate('/')
         }}
         esAdmin={esAdmin}
+        onCerrarSesion={() => {
+          useAuthStore.getState().logout()
+          setSesionIniciada(false)
+          setModal(null)
+          navigate('/')
+        }}
       />
 
       <Routes>

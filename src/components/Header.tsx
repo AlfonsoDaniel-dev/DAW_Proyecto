@@ -6,15 +6,13 @@ const claseLink = ({ isActive }: { isActive: boolean }) =>
 
 interface HeaderProps {
   sesionIniciada?: boolean
-  /** Se ejecuta al hacer clic en "Identifícate" / "Datos personales". */
   onUsuarioClick?: () => void
   busqueda?: string
   onBuscar?: (texto: string) => void
-  /** Solo los administradores ven el enlace de Administración. */
   esAdmin?: boolean
-  /** Total de piezas en el carrito. */
   cantidadCarrito?: number
   onCarritoClick?: () => void
+  onCerrarSesion?: () => void
 }
 
 function Header({
@@ -25,6 +23,7 @@ function Header({
   esAdmin = false,
   cantidadCarrito = 0,
   onCarritoClick,
+  onCerrarSesion,
 }: HeaderProps) {
   return (
     <header className="header">
@@ -56,7 +55,6 @@ function Header({
               Mis pedidos
             </NavLink>
           ) : (
-            // Sin sesión, "Mis pedidos" abre el inicio de sesión
             <button type="button" className="header_link" onClick={onUsuarioClick}>
               Mis pedidos
             </button>
@@ -138,11 +136,35 @@ function Header({
             <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
           <span className="header_etiqueta">Carrito</span>
-          {/* La key reinicia la animación cada vez que cambia el total */}
           <span key={cantidadCarrito} className="header_coso">
             {cantidadCarrito}
           </span>
         </button>
+        {sesionIniciada && onCerrarSesion && (
+          <button
+            type="button"
+            className="header_salir"
+            onClick={onCerrarSesion}
+            aria-label="Cerrar sesión"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <path d="m16 17 5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
+            <span className="header_etiqueta">Salir</span>
+          </button>
+        )}
       </div>
     </header>
   )
