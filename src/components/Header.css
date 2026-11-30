@@ -145,3 +145,11 @@
 a.header_link {
   display: inline-block;
 }
+
+button.header_carrito {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}

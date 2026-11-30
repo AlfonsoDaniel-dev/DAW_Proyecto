@@ -12,6 +12,9 @@ interface HeaderProps {
   onBuscar?: (texto: string) => void
   /** Solo los administradores ven el enlace de Administración. */
   esAdmin?: boolean
+  /** Total de piezas en el carrito. */
+  cantidadCarrito?: number
+  onCarritoClick?: () => void
 }
 
 function Header({
@@ -20,6 +23,8 @@ function Header({
   busqueda = '',
   onBuscar,
   esAdmin = false,
+  cantidadCarrito = 0,
+  onCarritoClick,
 }: HeaderProps) {
   return (
     <header className="header">
@@ -111,7 +116,7 @@ function Header({
           <span>{sesionIniciada ? 'Datos personales' : 'Identifícate'}</span>
         </button>
 
-        <a href="/carrito" className="header_carrito">
+        <button type="button" className="header_carrito" onClick={onCarritoClick}>
           <svg
             width="24"
             height="24"
@@ -128,8 +133,8 @@ function Header({
             <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
           <span>Carrito</span>
-          <span className="header_coso">0</span>
-        </a>
+          <span className="header_coso">{cantidadCarrito}</span>
+        </button>
       </div>
     </header>
   )
