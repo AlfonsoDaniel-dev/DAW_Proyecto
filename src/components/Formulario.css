@@ -1,0 +1,97 @@
+/* Estilos compartidos por FormLogin, FormRegistro y FormDatos */
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formulario_fila {
+  display: flex;
+  gap: 12px;
+}
+
+.formulario_fila .formulario_campo {
+  flex: 1;
+  min-width: 0;
+}
+
+.formulario_campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formulario_campo label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.formulario_campo input {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  font-size: 15px;
+  color: #111827;
+  outline: none;
+}
+
+.formulario_actual {
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #eff6ff;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.formulario_actual span {
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.formulario_error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  font-size: 14px;
+  color: #b91c1c;
+}
+
+.formulario_boton {
+  height: 46px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+}
+
+.formulario_boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.formulario_pie {
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.formulario_enlace {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2563eb;
+  cursor: pointer;
+}
