@@ -8,9 +8,11 @@ interface CatalogoProps {
     /** null = todas las categorías */
     categoriaId: number | null;
     onCategoria: (id: number | null) => void;
+    onVerDetalles?: (producto: Producto) => void;
+    onAgregar?: (producto: Producto) => void;
 }
 
-function Catalogo({ productos, categorias, categoriaId, onCategoria }: CatalogoProps) {
+function Catalogo({ productos, categorias, categoriaId, onCategoria, onVerDetalles, onAgregar }: CatalogoProps) {
     return (
         <section className="catalogo">
             <h1>Catálogo de aviones</h1>
@@ -40,7 +42,12 @@ function Catalogo({ productos, categorias, categoriaId, onCategoria }: CatalogoP
             ) : (
                 <div className="catalogo-grid">
                     {productos.map((producto) => (
-                        <ProductoCard key={producto.id} producto={producto} />
+                        <ProductoCard
+                            key={producto.id}
+                            producto={producto}
+                            onVerDetalles={onVerDetalles}
+                            onAgregar={onAgregar}
+                        />
                     ))}
                 </div>
             )}
