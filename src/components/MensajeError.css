@@ -1,0 +1,38 @@
+.mensaje_error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.mensaje_error_icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fef2f2;
+  font-size: 26px;
+  font-weight: 800;
+  color: #b91c1c;
+}
+
+.mensaje_error_texto {
+  margin: 0;
+  font-size: 16px;
+  color: #4b5563;
+}
+
+.mensaje_error_boton {
+  height: 44px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+}

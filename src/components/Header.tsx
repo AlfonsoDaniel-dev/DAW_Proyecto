@@ -2,9 +2,11 @@ import './Header.css'
 
 interface HeaderProps {
   sesionIniciada?: boolean
+  /** Se ejecuta al hacer clic en "Identifícate" / "Datos personales". */
+  onUsuarioClick?: () => void
 }
 
-function Header({ sesionIniciada = false }: HeaderProps) {
+function Header({ sesionIniciada = false, onUsuarioClick }: HeaderProps) {
   return (
     <header className="header">
       <div className="header_izquierda">
@@ -47,9 +49,10 @@ function Header({ sesionIniciada = false }: HeaderProps) {
       </div>
 
       <div className="header_derecha">
-        <a
-          href={sesionIniciada ? '/perfil' : '/login'}
+        <button
+          type="button"
           className="header_usuario"
+          onClick={onUsuarioClick}
         >
           <svg
             width="24"
@@ -66,7 +69,7 @@ function Header({ sesionIniciada = false }: HeaderProps) {
             <circle cx="12" cy="7" r="4" />
           </svg>
           <span>{sesionIniciada ? 'Datos personales' : 'Identifícate'}</span>
-        </a>
+        </button>
 
         <a href="/carrito" className="header_carrito">
           <svg
