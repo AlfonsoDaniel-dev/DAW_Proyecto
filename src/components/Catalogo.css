@@ -8,7 +8,35 @@
 
 .catalogo-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 20px;
+}
+.catalogo-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.catalogo-filtro {
+    padding: 8px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    background: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+    cursor: pointer;
+}
+
+.catalogo-filtro--activo {
+    border-color: #2563eb;
+    background: #2563eb;
+    color: #fff;
+}
+
+.catalogo-vacio {
+    color: #6b7280;
+    text-align: center;
 }

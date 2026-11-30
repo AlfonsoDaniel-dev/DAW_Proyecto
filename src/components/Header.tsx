@@ -4,9 +4,11 @@ interface HeaderProps {
   sesionIniciada?: boolean
   /** Se ejecuta al hacer clic en "Identifícate" / "Datos personales". */
   onUsuarioClick?: () => void
+  busqueda?: string
+  onBuscar?: (texto: string) => void
 }
 
-function Header({ sesionIniciada = false, onUsuarioClick }: HeaderProps) {
+function Header({ sesionIniciada = false, onUsuarioClick, busqueda = '', onBuscar }: HeaderProps) {
   return (
     <header className="header">
       <div className="header_izquierda">
@@ -45,7 +47,12 @@ function Header({ sesionIniciada = false, onUsuarioClick }: HeaderProps) {
           <circle cx="11" cy="11" r="8" />
           <path d="m21 21-4.3-4.3" />
         </svg>
-        <input type="text" placeholder="Buscar avión por nombre" />
+        <input
+          type="text"
+          placeholder="Buscar avión por nombre"
+          value={busqueda}
+          onChange={(e) => onBuscar?.(e.target.value)}
+        />
       </div>
 
       <div className="header_derecha">
