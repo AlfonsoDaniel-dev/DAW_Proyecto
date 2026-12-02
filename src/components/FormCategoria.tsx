@@ -4,9 +4,7 @@ import type { CategoriaGuardar } from '../types/catalogo'
 import './Formulario.css'
 
 interface FormCategoriaProps {
-  /** Si se pasa, edita esa categoría; si no, crea una nueva. */
   datosIniciales?: CategoriaGuardar
-  /** Aquí se conectará el hook de crear / editar categoría. */
   onEnviar: (datos: CategoriaGuardar) => void
   error?: string
   cargando?: boolean
@@ -22,7 +20,6 @@ function FormCategoria({ datosIniciales, onEnviar, error, cargando = false }: Fo
 
   const alEnviar = (e: FormEvent) => {
     e.preventDefault()
-    // TODO: aquí se llamará al hook de guardar categoría
     onEnviar(datos)
   }
 

@@ -8,7 +8,6 @@ export interface Usuario {
   correo: string;
   telefono: string;
   rol: Rol;
-  /** ISO 8601 en UTC. */
   fechaRegistro: string;
 }
 

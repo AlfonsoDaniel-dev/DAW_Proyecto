@@ -5,13 +5,11 @@ import './Modal.css'
 interface ModalProps {
   abierto: boolean
   titulo?: string
-  /** Si no se pasa, el modal no se puede cerrar (útil para "cargando"). */
   onCerrar?: () => void
   children: ReactNode
 }
 
 function Modal({ abierto, titulo, onCerrar, children }: ModalProps) {
-  // Cerrar con la tecla Escape
   useEffect(() => {
     if (!abierto || !onCerrar) return
 

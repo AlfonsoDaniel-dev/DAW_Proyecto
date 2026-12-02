@@ -9,10 +9,8 @@ export interface Producto {
   id: number;
   nombre: string;
   descripcion: string;
-  /** Pesos, decimal. */
   precio: number;
   stock: number;
-  /** URL externa http(s). */
   imagenUrl: string;
   activo: boolean;
   categoriaId: number;
@@ -33,7 +31,6 @@ export interface ProductoGuardar {
   categoriaId: number;
 }
 
-/** Query de `GET /productos` y `GET /admin/productos`. */
 export interface FiltroProductos {
   categoriaId?: number;
   buscar?: string;

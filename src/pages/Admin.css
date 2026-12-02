@@ -245,14 +245,11 @@
   font-weight: 600;
 }
 
-/* NavLink se renderiza como <a> */
 a.admin_menu_opcion {
   text-decoration: none;
 }
 
-/* ---------- Responsive (mobile first) y movimiento ---------- */
 
-/* Móvil: el menú es una fila de pestañas arriba del contenido */
 .admin {
   flex-direction: column;
   gap: 16px;
@@ -312,7 +309,6 @@ a.admin_menu_opcion {
   }
 }
 
-/* Tarjetas del resumen: 1 columna en móvil, 3 desde 640px */
 .admin_tarjetas {
   grid-template-columns: 1fr;
 }
@@ -335,7 +331,6 @@ a.admin_menu_opcion {
   animation-delay: 120ms;
 }
 
-/* Tablas: se desplazan de lado dentro de su caja en pantallas angostas */
 @media (max-width: 899px) {
   .admin_tabla {
     display: block;
@@ -353,7 +348,6 @@ a.admin_menu_opcion {
   background: var(--fondo-suave);
 }
 
-/* Barra de búsqueda y filtros: apilada en móvil */
 .admin_barra {
   flex-wrap: wrap;
 }
@@ -437,7 +431,6 @@ a.admin_menu_opcion {
   }
 }
 
-/* Miniatura con tamaño fijo dentro de la celda */
 .admin_tabla_producto img {
   flex-shrink: 0;
   max-width: none;

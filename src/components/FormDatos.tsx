@@ -4,14 +4,10 @@ import type { ActualizarPerfil } from '../types/usuario'
 import './Formulario.css'
 
 interface FormDatosProps {
-  /** Datos actuales del usuario. Se muestran como referencia. */
   datosIniciales: ActualizarPerfil
-  /** Aquí se conectará el hook de actualizar perfil. */
   onEnviar: (datos: ActualizarPerfil) => void
-  /** Mensaje de error que venga de la API. */
   error?: string
   cargando?: boolean
-  /** Abre el modal de direcciones. */
   onAdministrarDirecciones?: () => void
 }
 
@@ -38,7 +34,6 @@ function FormDatos({
   cargando = false,
   onAdministrarDirecciones,
 }: FormDatosProps) {
-  // Solo guarda lo que el usuario quiere cambiar. Vacío = no cambiar.
   const [nuevos, setNuevos] = useState<ActualizarPerfil>(VACIO)
 
   const alCambiar = (e: ChangeEvent<HTMLInputElement>) => {
@@ -50,7 +45,6 @@ function FormDatos({
   const alEnviar = (e: FormEvent) => {
     e.preventDefault()
 
-    // Los campos vacíos conservan el valor actual
     const datos: ActualizarPerfil = {
       nombre: nuevos.nombre.trim() || datosIniciales.nombre,
       apellidos: nuevos.apellidos.trim() || datosIniciales.apellidos,
@@ -58,7 +52,6 @@ function FormDatos({
       telefono: nuevos.telefono.trim() || datosIniciales.telefono,
     }
 
-    // TODO: aquí se llamará al hook de actualización de datos personales
     onEnviar(datos)
   }
 

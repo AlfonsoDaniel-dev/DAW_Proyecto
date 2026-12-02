@@ -11,7 +11,6 @@
         transform var(--medio) var(--ease),
         box-shadow var(--medio) var(--ease),
         border-color var(--medio) var(--ease);
-    /* Entrada escalonada cuando termina la carga */
     animation: tarjeta_entrada 420ms var(--ease) both;
     animation-delay: calc(var(--i, 0) * 45ms);
 }
@@ -28,7 +27,6 @@
     }
 }
 
-/* El marco recorta la imagen para que el zoom no se salga */
 .producto-imagen-marco {
     display: block;
     width: 100%;
@@ -52,7 +50,6 @@ button.producto-imagen-marco:active {
     transition: transform 500ms var(--ease);
 }
 
-/* Solo en dispositivos con puntero: la tarjeta sube 2px y la foto se acerca */
 @media (hover: hover) {
     .producto-card:not(.producto-card--skeleton):hover {
         transform: translateY(-2px);

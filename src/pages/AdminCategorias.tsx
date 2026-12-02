@@ -5,14 +5,11 @@ import FormCategoria from '../components/FormCategoria'
 
 interface AdminCategoriasProps {
   categorias: Categoria[]
-  /** Para mostrar cuántos productos tiene cada categoría. */
   productos: Producto[]
-  /** id null = crear categoría nueva */
   onGuardar: (id: number | null, datos: CategoriaGuardar) => void
   onCambiarActiva: (id: number) => void
 }
 
-/** null = modal cerrado, 'nueva' = crear, Categoria = editar esa categoría */
 type Edicion = null | 'nueva' | Categoria
 
 function AdminCategorias({ categorias, productos, onGuardar, onCambiarActiva }: AdminCategoriasProps) {

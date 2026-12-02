@@ -8,17 +8,14 @@ const TARJETAS_SKELETON = 8;
 interface CatalogoProps {
     productos: Producto[];
     categorias: Categoria[];
-    /** null = todas las categorías */
     categoriaId: number | null;
     onCategoria: (id: number | null) => void;
     onVerDetalles?: (producto: Producto) => void;
     onAgregar?: (producto: Producto) => void;
-    /** Carga real (con la API). Mientras tanto se simula una de 1200 ms. */
     cargando?: boolean;
 }
 
 function Catalogo({ productos, categorias, categoriaId, onCategoria, onVerDetalles, onAgregar, cargando = false }: CatalogoProps) {
-    // Skeletons al entrar y al cambiar de categoría
     const cargandoSimulado = useCargaSimulada(categoriaId ?? 'todas');
     const mostrarSkeleton = cargando || cargandoSimulado;
 

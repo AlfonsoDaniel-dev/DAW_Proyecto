@@ -4,9 +4,7 @@ import type { DireccionGuardar } from '../types/direccion'
 import './Formulario.css'
 
 interface FormDireccionProps {
-  /** Si se pasa, edita esa dirección; si no, crea una nueva. */
   datosIniciales?: DireccionGuardar
-  /** Aquí se conectará POST / PUT /api/direcciones */
   onEnviar: (datos: DireccionGuardar) => void
   onCancelar: () => void
   error?: string
@@ -32,7 +30,6 @@ function FormDireccion({ datosIniciales, onEnviar, onCancelar, error, cargando =
 
   const alEnviar = (e: FormEvent) => {
     e.preventDefault()
-    // TODO: aquí se llamará al hook de guardar dirección
     onEnviar({ ...datos, referencias: datos.referencias?.trim() || null })
   }
 

@@ -4,12 +4,9 @@ import type { Login } from '../types/usuario'
 import './Formulario.css'
 
 interface FormLoginProps {
-  /** Aquí se conectará el hook de login. */
   onEnviar: (datos: Login) => void
-  /** Mensaje de error que venga de la API (credenciales incorrectas, etc.). */
   error?: string
   cargando?: boolean
-  /** Para cambiar al modal de registro. */
   onIrARegistro?: () => void
 }
 
@@ -22,7 +19,6 @@ function FormLogin({ onEnviar, error, cargando = false, onIrARegistro }: FormLog
 
   const alEnviar = (e: FormEvent) => {
     e.preventDefault()
-    // TODO: aquí se llamará al hook de inicio de sesión
     onEnviar(datos)
   }
 

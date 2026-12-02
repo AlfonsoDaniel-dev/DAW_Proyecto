@@ -5,11 +5,8 @@ import './Carrito.css'
 
 interface CarritoVistaProps {
   carrito: Carrito
-  /** Aquí se conectará PUT /api/carrito/items/{productoId} */
   onCambiarCantidad: (productoId: number, cantidad: number) => void
-  /** Aquí se conectará DELETE /api/carrito/items/{productoId} */
   onQuitar: (productoId: number) => void
-  /** Aquí se conectará DELETE /api/carrito */
   onVaciar: () => void
   onContinuar: () => void
 }

@@ -6,7 +6,6 @@
     padding: 24px var(--margen) 48px;
 }
 
-/* 1 columna en móvil, 2 desde 560px, y luego las que quepan */
 .catalogo-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -26,7 +25,6 @@
     }
 }
 
-/* En móvil los filtros se deslizan en una fila; desde tableta hacen wrap */
 .catalogo-filtros {
     display: flex;
     gap: 8px;

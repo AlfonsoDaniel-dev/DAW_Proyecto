@@ -8,17 +8,14 @@ import './MisPedidos.css'
 
 interface MisPedidosProps {
   pedidos: Pedido[]
-  /** Aquí se conectará el hook para cancelar el pedido. */
   onCancelar: (id: number) => void
 }
 
 function MisPedidos({ pedidos, onCancelar }: MisPedidosProps) {
   const [filtro, setFiltro] = useState<EstadoPedido | null>(null)
   const [porCancelar, setPorCancelar] = useState<Pedido | null>(null)
-  // Skeletons al entrar y al cambiar de filtro
   const cargando = useCargaSimulada(filtro ?? 'todos')
 
-  // Pendientes primero, luego del más reciente al más antiguo
   const visibles = pedidos
     .filter((p) => filtro === null || p.estado === filtro)
     .sort((a, b) => {

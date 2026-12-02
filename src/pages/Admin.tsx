@@ -8,7 +8,6 @@ const SECCIONES = [
   { ruta: '/admin/pedidos', nombre: 'Pedidos' },
 ]
 
-/** Marco del panel: menú lateral + la sección actual (<Outlet />). */
 function Admin() {
   const { pathname } = useLocation()
   const actual = SECCIONES.find((s) => s.ruta === pathname.replace(/\/$/, ''))

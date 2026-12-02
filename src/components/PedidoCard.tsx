@@ -4,7 +4,6 @@ import './PedidoCard.css'
 
 interface PedidoCardProps {
   pedido: Pedido
-  /** Si se pasa, aparece el botón Cancelar (solo en pedidos Pendiente). */
   onCancelar?: (pedido: Pedido) => void
 }
 
@@ -55,7 +54,6 @@ function PedidoCard({ pedido, onCancelar }: PedidoCardProps) {
   )
 }
 
-/** Tarjeta de carga con la misma forma que PedidoCard. */
 export function PedidoCardSkeleton() {
   return (
     <div className="pedido_card pedido_card--skeleton" aria-hidden="true">

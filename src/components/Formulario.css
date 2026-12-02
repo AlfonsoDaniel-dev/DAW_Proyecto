@@ -1,4 +1,3 @@
-/* Estilos compartidos por FormLogin, FormRegistro y FormDatos */
 
 .formulario {
   display: flex;
@@ -116,9 +115,7 @@
   flex: 2;
 }
 
-/* ---------- Responsive y movimiento ---------- */
 
-/* En móvil los campos en fila se apilan */
 .formulario_fila {
   flex-direction: column;
 }
@@ -132,7 +129,6 @@
 .formulario_campo input,
 .formulario_campo select,
 .formulario_campo textarea {
-  /* 16px evita el zoom automático de iOS */
   font-size: 16px;
   transition:
     border-color var(--medio) var(--ease),

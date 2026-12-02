@@ -4,12 +4,9 @@ import type { Registro } from '../types/usuario'
 import './Formulario.css'
 
 interface FormRegistroProps {
-  /** Aquí se conectará el hook de registro. */
   onEnviar: (datos: Registro) => void
-  /** Mensaje de error que venga de la API (correo ya registrado, etc.). */
   error?: string
   cargando?: boolean
-  /** Para cambiar al modal de inicio de sesión. */
   onIrALogin?: () => void
 }
 
@@ -37,7 +34,6 @@ function FormRegistro({ onEnviar, error, cargando = false, onIrALogin }: FormReg
       return
     }
 
-    // TODO: aquí se llamará al hook de registro
     onEnviar(datos)
   }
 

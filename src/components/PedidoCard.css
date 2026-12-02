@@ -87,7 +87,6 @@
   cursor: pointer;
 }
 
-/* ---------- Responsive y movimiento ---------- */
 .pedido_card {
   padding: 16px;
   animation: tarjeta_entrada 420ms var(--ease) both;

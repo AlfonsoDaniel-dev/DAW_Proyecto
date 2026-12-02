@@ -7,12 +7,10 @@ import { formatoPrecio } from '../utils/formato'
 interface AdminProductosProps {
   productos: Producto[]
   categorias: Categoria[]
-  /** id null = crear producto nuevo */
   onGuardar: (id: number | null, datos: ProductoGuardar) => void
   onCambiarActivo: (id: number) => void
 }
 
-/** null = modal cerrado, 'nuevo' = crear, Producto = editar ese producto */
 type Edicion = null | 'nuevo' | Producto
 
 function AdminProductos({ productos, categorias, onGuardar, onCambiarActivo }: AdminProductosProps) {
@@ -123,7 +121,6 @@ function AdminProductos({ productos, categorias, onGuardar, onCambiarActivo }: A
         titulo={edicion === 'nuevo' ? 'Crear producto' : 'Editar producto'}
         onCerrar={() => setEdicion(null)}
       >
-        {/* key hace que el formulario se reinicie al cambiar de producto */}
         <FormProducto
           key={edicion === 'nuevo' ? 'nuevo' : edicion?.id}
           datosIniciales={datosIniciales}

@@ -63,7 +63,6 @@
   cursor: not-allowed;
 }
 
-/* ---------- Responsive y movimiento ---------- */
 .producto_detalle_imagen {
   aspect-ratio: 16 / 10;
   animation: detalle_imagen_entrada 480ms var(--ease) both;

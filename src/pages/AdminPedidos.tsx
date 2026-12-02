@@ -6,7 +6,6 @@ import { formatoFecha, formatoPrecio } from '../utils/formato'
 
 interface AdminPedidosProps {
   pedidos: Pedido[]
-  /** Aquí se conectará el hook que cambia el estado del pedido. */
   onCambiarEstado: (id: number, estado: EstadoPedido) => void
 }
 

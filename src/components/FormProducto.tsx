@@ -4,10 +4,8 @@ import type { Categoria, ProductoGuardar } from '../types/catalogo'
 import './Formulario.css'
 
 interface FormProductoProps {
-  /** Si se pasa, el formulario edita ese producto; si no, crea uno nuevo. */
   datosIniciales?: ProductoGuardar
   categorias: Categoria[]
-  /** Aquí se conectará el hook de crear / editar producto. */
   onEnviar: (datos: ProductoGuardar) => void
   error?: string
   cargando?: boolean
@@ -34,7 +32,6 @@ function FormProducto({ datosIniciales, categorias, onEnviar, error, cargando = 
 
   const alEnviar = (e: FormEvent) => {
     e.preventDefault()
-    // TODO: aquí se llamará al hook de guardar producto
     onEnviar(datos)
   }
 

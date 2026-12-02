@@ -4,7 +4,6 @@ import './ProductoCard.css';
 
 interface ProductoCardProps {
     producto: Producto;
-    /** Posición en la lista, para escalonar la entrada. */
     indice?: number;
     onVerDetalles?: (producto: Producto) => void;
     onAgregar?: (producto: Producto) => void;
@@ -51,7 +50,6 @@ function ProductoCard({ producto, indice = 0, onVerDetalles, onAgregar }: Produc
     );
 }
 
-/** Tarjeta de carga con la misma forma que ProductoCard. */
 export function ProductoCardSkeleton() {
     return (
         <div className="producto-card producto-card--skeleton" aria-hidden="true">

@@ -15,9 +15,7 @@ const METODOS: { valor: MetodoPago; nombre: string; detalle: string }[] = [
 interface CheckoutProps {
   carrito: Carrito
   direcciones: Direccion[]
-  /** Abre el modal de direcciones para agregar o editar. */
   onAdministrarDirecciones: () => void
-  /** Aquí se conectará POST /api/pedidos */
   onConfirmar: (datos: DatosCheckout) => void
   onVolver: () => void
   error?: string
@@ -37,12 +35,10 @@ function Checkout({
   const [direccionId, setDireccionId] = useState<number | null>(predeterminada?.id ?? null)
   const [metodoPago, setMetodoPago] = useState<MetodoPago>('Tarjeta')
 
-  // Si la dirección elegida se borró, usar la predeterminada
   const seleccionada = direcciones.some((d) => d.id === direccionId) ? direccionId : predeterminada?.id ?? null
 
   const confirmar = () => {
     if (seleccionada === null) return
-    // TODO: aquí se llamará al hook de checkout
     onConfirmar({ direccionId: seleccionada, metodoPago })
   }
 

@@ -5,15 +5,11 @@ import './Carrito.css'
 
 interface DireccionesProps {
   direcciones: Direccion[]
-  /** id null = crear dirección nueva */
   onGuardar: (id: number | null, datos: DireccionGuardar) => void
-  /** Aquí se conectará DELETE /api/direcciones/{id} */
   onEliminar: (id: number) => void
-  /** Aquí se conectará PATCH /api/direcciones/{id}/predeterminada */
   onPredeterminada: (id: number) => void
 }
 
-/** null = viendo la lista, 'nueva' = creando, Direccion = editando esa */
 type Edicion = null | 'nueva' | Direccion
 
 export const formatoDireccion = (d: Direccion) =>
